@@ -1,0 +1,19 @@
+{
+  "name": "@diato/engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint src test",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@diato/rules-data": "workspace:*",
+    "fast-check": "^4.11.0"
+  }
+}

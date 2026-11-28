@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cờ Tỷ Phú Địa Tô — bộ tham số luật",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rules_version",
+    "players_min",
+    "players_max",
+    "starting_cash",
+    "pass_go_bonus",
+    "auction_on_decline",
+    "auction_min_bid_ratio",
+    "bid_timeout_sec",
+    "buyout_base",
+    "buyout_step",
+    "hotel_blocks_buyout",
+    "house_sell_ratio",
+    "jail_fine",
+    "mortgage_ratio",
+    "max_rounds",
+    "board_file",
+    "cards_file",
+    "build_mode",
+    "land_tax_go_passes",
+    "land_tax_rate",
+    "asset_tax_rate",
+    "income_tax_rate",
+    "buyout_houses_scaled",
+    "seat_bonus",
+    "income_tax_base",
+    "monopoly_rent_all"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "rules_version": {
+      "type": "string",
+      "description": "semver; ghi vào mọi nhật ký ván và kết quả mô phỏng"
+    },
+    "players_min": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 6,
+      "description": "R-01"
+    },
+    "players_max": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 6,
+      "description": "R-01"
+    },
+    "starting_cash": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "R-01. Dải test 1200–2000"
+    },
+    "pass_go_bonus": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "R-03. Dải test 150–250"
+    },
+    "auction_on_decline": {
+      "type": "boolean",
+      "description": "R-05. false = đất bị từ chối vẫn trống (mốc luật cũ)"
+    },
+    "auction_min_bid_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "R-05. Dải test 0–0.3"
+    },
+    "bid_timeout_sec": {
+      "type": "integer",
+      "minimum": 5,
+      "description": "R-05, chỉ online. Dải test 20–60"
+    },
+    "buyout_base": {
+      "type": "number",
+      "minimum": 1,
+      "description": "R-07. Giá mua lại = giá gốc × buyout_base × (1 + buyout_step × k) + giá xây nhà. Dải test 1.5–3"
+    },
+    "buyout_step": {
+      "type": "number",
+      "minimum": 0,
+      "description": "R-07. Dải test 0–1"
+    },
+    "hotel_blocks_buyout": {
+      "type": "boolean",
+      "description": "R-07"
+    },
+    "house_sell_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "R-10"
+    },
+    "jail_fine": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "R-11"
+    },
+    "mortgage_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "R-12. Giá sàn bán tháo. Dải test 0.3–0.6"
+    },
+    "max_rounds": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "R-14. Dải test 40–80"
+    },
+    "board_file": {
+      "type": "string"
+    },
+    "cards_file": {
+      "type": "string"
+    },
+    "build_mode": {
+      "enum": ["monopoly", "on_landing"],
+      "description": "R-10. monopoly = đủ bộ mới xây (Monopoly); on_landing = dừng ở ô của mình thì xây 1 nhà (v0.2)"
+    },
+    "land_tax_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "R-15. Tỷ lệ trên tổng giá gốc đất + giá xây nhà. Dải test 0.05–0.2"
+    },
+    "land_tax_go_passes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "R-15. Mỗi người qua (hoặc dừng ở) Xuất phát đủ N lần thì nộp thuế đất một lần; 0 = tắt. Dải test 2–8"
+    },
+    "asset_tax_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "R-11. Ô Thuế tài sản: tỷ lệ × (giá gốc đất + giá xây nhà). 0 = số cố định in trên ô. Dải test 0.05–0.2"
+    },
+    "income_tax_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "R-11. Ô Thuế thu nhập: tỷ lệ × tiền đã nhận từ lần qua Xuất phát gần nhất. 0 = số cố định. Dải test 0.1–0.3"
+    },
+    "buyout_houses_scaled": {
+      "type": "boolean",
+      "description": "R-07. true = giá nhà trong giá mua lại nhân cùng hệ số với đất (v0.2); false = nhà ×1 giá xây (v0.1)"
+    },
+    "seat_bonus": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "R-01 (RC-1). Bù theo thứ tự đi: ghế thứ i (0 = đi đầu) nhận thêm i × seat_bonus tiền khởi đầu. Dải test 0–150"
+    },
+    "income_tax_base": {
+      "enum": ["income", "cash"],
+      "description": "R-11. Cơ sở thuế thu nhập: income = tiền nhận từ lần qua Xuất phát gần nhất; cash = tiền mặt đang có"
+    },
+    "monopoly_rent_all": {
+      "type": "boolean",
+      "description": "R-06. true = đủ bộ màu thì mọi ô trong bộ thu thuê ×2, kể cả ô có nhà (v0.3)"
+    }
+  }
+}

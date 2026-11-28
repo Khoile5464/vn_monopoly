@@ -1,0 +1,5 @@
+# Thay @tech-lead / @game-designer bằng tài khoản GitHub thật khi có đội.
+/packages/engine/      @tech-lead
+/packages/rules-data/  @game-designer
+/docs/design/          @game-designer
+/.agents/              @tech-lead @game-designer

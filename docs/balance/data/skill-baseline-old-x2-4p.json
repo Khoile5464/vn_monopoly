@@ -1,0 +1,587 @@
+{
+  "rules": {
+    "players_min": 3,
+    "players_max": 6,
+    "starting_cash": 1500,
+    "pass_go_bonus": 200,
+    "auction_min_bid_ratio": 0.1,
+    "bid_timeout_sec": 30,
+    "buyout_base": 2,
+    "buyout_step": 0,
+    "house_sell_ratio": 0.5,
+    "jail_fine": 50,
+    "mortgage_ratio": 0.5,
+    "max_rounds": 60,
+    "auction_on_decline": false,
+    "hotel_blocks_buyout": true,
+    "rules_version": "baseline-old-x2",
+    "board_file": "board.json",
+    "cards_file": "cards.json"
+  },
+  "players": 4,
+  "screen": 2000,
+  "confirm": 20000,
+  "seed": "gate1",
+  "best": {
+    "name": "r50-s1-strategic",
+    "params": {
+      "reserve": 50,
+      "bidShade": 1,
+      "buyoutMode": "strategic",
+      "declineToAuction": false
+    },
+    "winRate": 0.278,
+    "confirmed": {
+      "value": 0.2789,
+      "lo": 0.2727,
+      "hi": 0.2852
+    },
+    "gap": {
+      "value": 0.02889999999999998,
+      "lo": 0.022699999999999998,
+      "hi": 0.03520000000000001
+    }
+  },
+  "screened": [
+    {
+      "name": "r50-s1-strategic",
+      "params": {
+        "reserve": 50,
+        "bidShade": 1,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.278
+    },
+    {
+      "name": "r50-s0.8-strategic",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.8,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.2645
+    },
+    {
+      "name": "r150-s1-strategic",
+      "params": {
+        "reserve": 150,
+        "bidShade": 1,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.25
+    },
+    {
+      "name": "r50-s0.6-strategic",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.6,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.2495
+    },
+    {
+      "name": "r150-s0.8-strategic",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.8,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.2405
+    },
+    {
+      "name": "r150-s0.6-strategic",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.6,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.2255
+    },
+    {
+      "name": "r300-s1-strategic",
+      "params": {
+        "reserve": 300,
+        "bidShade": 1,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.221
+    },
+    {
+      "name": "r300-s0.8-strategic",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.8,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.2105
+    },
+    {
+      "name": "r300-s0.6-strategic",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.6,
+        "buyoutMode": "strategic",
+        "declineToAuction": false
+      },
+      "winRate": 0.192
+    },
+    {
+      "name": "r50-s0.8-any",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.8,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.1345
+    },
+    {
+      "name": "r50-s1-any",
+      "params": {
+        "reserve": 50,
+        "bidShade": 1,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.131
+    },
+    {
+      "name": "r150-s1-any",
+      "params": {
+        "reserve": 150,
+        "bidShade": 1,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.1285
+    },
+    {
+      "name": "r50-s0.6-any",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.6,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.128
+    },
+    {
+      "name": "r50-s1-never",
+      "params": {
+        "reserve": 50,
+        "bidShade": 1,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.1235
+    },
+    {
+      "name": "r150-s0.8-any",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.8,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.122
+    },
+    {
+      "name": "r50-s0.8-never",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.8,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.118
+    },
+    {
+      "name": "r150-s0.6-any",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.6,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.117
+    },
+    {
+      "name": "r300-s1-any",
+      "params": {
+        "reserve": 300,
+        "bidShade": 1,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.116
+    },
+    {
+      "name": "r150-s1-never",
+      "params": {
+        "reserve": 150,
+        "bidShade": 1,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.114
+    },
+    {
+      "name": "r300-s0.8-any",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.8,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.1125
+    },
+    {
+      "name": "r150-s0.8-never",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.8,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.109
+    },
+    {
+      "name": "r300-s0.6-any",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.6,
+        "buyoutMode": "any",
+        "declineToAuction": false
+      },
+      "winRate": 0.109
+    },
+    {
+      "name": "r50-s0.6-never",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.6,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.1055
+    },
+    {
+      "name": "r300-s1-never",
+      "params": {
+        "reserve": 300,
+        "bidShade": 1,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.103
+    },
+    {
+      "name": "r150-s0.6-never",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.6,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.0975
+    },
+    {
+      "name": "r300-s0.8-never",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.8,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.0945
+    },
+    {
+      "name": "r300-s0.6-never",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.6,
+        "buyoutMode": "never",
+        "declineToAuction": false
+      },
+      "winRate": 0.086
+    },
+    {
+      "name": "r50-s1-strategic-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 1,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.0545
+    },
+    {
+      "name": "r50-s0.8-strategic-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.8,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.0505
+    },
+    {
+      "name": "r150-s1-strategic-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 1,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.0485
+    },
+    {
+      "name": "r50-s0.6-strategic-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.6,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.047
+    },
+    {
+      "name": "r150-s0.8-strategic-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.8,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.0455
+    },
+    {
+      "name": "r300-s1-strategic-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 1,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.0445
+    },
+    {
+      "name": "r150-s0.6-strategic-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.6,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.043
+    },
+    {
+      "name": "r300-s0.8-strategic-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.8,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.0395
+    },
+    {
+      "name": "r300-s0.6-strategic-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.6,
+        "buyoutMode": "strategic",
+        "declineToAuction": true
+      },
+      "winRate": 0.037
+    },
+    {
+      "name": "r50-s1-any-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 1,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.0225
+    },
+    {
+      "name": "r150-s1-any-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 1,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.0225
+    },
+    {
+      "name": "r50-s0.8-any-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.8,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.0205
+    },
+    {
+      "name": "r50-s0.6-any-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.6,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.0185
+    },
+    {
+      "name": "r150-s0.8-any-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.8,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.018
+    },
+    {
+      "name": "r300-s1-any-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 1,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.0165
+    },
+    {
+      "name": "r150-s0.6-any-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.6,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.0155
+    },
+    {
+      "name": "r300-s0.8-any-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.8,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.0135
+    },
+    {
+      "name": "r300-s0.6-any-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.6,
+        "buyoutMode": "any",
+        "declineToAuction": true
+      },
+      "winRate": 0.012
+    },
+    {
+      "name": "r50-s1-never-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 1,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.0085
+    },
+    {
+      "name": "r50-s0.8-never-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.8,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.0065
+    },
+    {
+      "name": "r150-s1-never-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 1,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.006
+    },
+    {
+      "name": "r300-s1-never-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 1,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.006
+    },
+    {
+      "name": "r150-s0.8-never-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.8,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.005
+    },
+    {
+      "name": "r300-s0.8-never-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.8,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.005
+    },
+    {
+      "name": "r50-s0.6-never-dec",
+      "params": {
+        "reserve": 50,
+        "bidShade": 0.6,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.004
+    },
+    {
+      "name": "r150-s0.6-never-dec",
+      "params": {
+        "reserve": 150,
+        "bidShade": 0.6,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.003
+    },
+    {
+      "name": "r300-s0.6-never-dec",
+      "params": {
+        "reserve": 300,
+        "bidShade": 0.6,
+        "buyoutMode": "never",
+        "declineToAuction": true
+      },
+      "winRate": 0.002
+    }
+  ]
+}

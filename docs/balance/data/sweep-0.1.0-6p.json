@@ -1,0 +1,3080 @@
+{
+  "base": {
+    "players_min": 3,
+    "players_max": 6,
+    "starting_cash": 1500,
+    "pass_go_bonus": 200,
+    "auction_min_bid_ratio": 0.1,
+    "bid_timeout_sec": 30,
+    "buyout_base": 2,
+    "buyout_step": 0.5,
+    "house_sell_ratio": 0.5,
+    "jail_fine": 50,
+    "mortgage_ratio": 0.5,
+    "max_rounds": 60,
+    "auction_on_decline": true,
+    "hotel_blocks_buyout": true,
+    "rules_version": "0.1.0",
+    "board_file": "board.json",
+    "cards_file": "cards.json"
+  },
+  "players": 6,
+  "screen": 2000,
+  "confirm": 20000,
+  "seed": "gate1",
+  "best": [
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": true,
+        "m5": false,
+        "passed": 1,
+        "distance": 2.1453
+      },
+      "metrics": {
+        "games": 20000,
+        "players": 6,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2102,
+              "lo": 0.2046,
+              "hi": 0.2159
+            },
+            {
+              "value": 0.1946,
+              "lo": 0.1892,
+              "hi": 0.2001
+            },
+            {
+              "value": 0.1695,
+              "lo": 0.1643,
+              "hi": 0.1747
+            },
+            {
+              "value": 0.1546,
+              "lo": 0.1496,
+              "hi": 0.1596
+            },
+            {
+              "value": 0.1432,
+              "lo": 0.1384,
+              "hi": 0.1481
+            },
+            {
+              "value": 0.1281,
+              "lo": 0.1235,
+              "hi": 0.1328
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.6405,
+            "lo": 1.5683,
+            "hi": 1.7161
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.3555,
+            "lo": 0.3475,
+            "hi": 0.3636
+          },
+          "gamesWithLeader": 13688,
+          "fair": 0.1667
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.5646,
+            "lo": 0.5576,
+            "hi": 0.5716
+          },
+          "gamesWithMonopoly": 19121,
+          "medianRound": 16
+        },
+        "m4_reclaimsPerGame": 1.49,
+        "m5_length": {
+          "earlyEndRate": 0.0359,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.0617,
+          "round10": 0.0895,
+          "round20": 0.1511,
+          "round30": 0.2389,
+          "round40": 0.333,
+          "final": 0.3503
+        },
+        "extras": {
+          "buyoutsPerGame": 6.9878,
+          "auctionsPerGame": 0.5659,
+          "auctionSoldRate": 0.9958,
+          "distressSalesPerGame": 6.0352,
+          "bankBuysPerGame": 0.2306
+        }
+      },
+      "metrics4p": {
+        "games": 20000,
+        "players": 4,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2881,
+              "lo": 0.2819,
+              "hi": 0.2944
+            },
+            {
+              "value": 0.2594,
+              "lo": 0.2534,
+              "hi": 0.2655
+            },
+            {
+              "value": 0.2385,
+              "lo": 0.2326,
+              "hi": 0.2444
+            },
+            {
+              "value": 0.2141,
+              "lo": 0.2084,
+              "hi": 0.2198
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.3459,
+            "lo": 1.3005,
+            "hi": 1.393
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.4047,
+            "lo": 0.3967,
+            "hi": 0.4127
+          },
+          "gamesWithLeader": 14381,
+          "fair": 0.25
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.557,
+            "lo": 0.5499,
+            "hi": 0.5641
+          },
+          "gamesWithMonopoly": 18894,
+          "medianRound": 17
+        },
+        "m4_reclaimsPerGame": 0.5474,
+        "m5_length": {
+          "earlyEndRate": 0.0471,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.0515,
+          "round10": 0.0731,
+          "round20": 0.1125,
+          "round30": 0.1764,
+          "round40": 0.2562,
+          "final": 0.2772
+        },
+        "extras": {
+          "buyoutsPerGame": 4.4204,
+          "auctionsPerGame": 2.1394,
+          "auctionSoldRate": 0.9864,
+          "distressSalesPerGame": 6.0277,
+          "bankBuysPerGame": 1.5487
+        }
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "buyout_base": 3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": true,
+        "m5": false,
+        "passed": 1,
+        "distance": 2.18
+      },
+      "metrics": {
+        "games": 20000,
+        "players": 6,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2069,
+              "lo": 0.2013,
+              "hi": 0.2125
+            },
+            {
+              "value": 0.1915,
+              "lo": 0.1861,
+              "hi": 0.197
+            },
+            {
+              "value": 0.1744,
+              "lo": 0.1692,
+              "hi": 0.1797
+            },
+            {
+              "value": 0.1564,
+              "lo": 0.1514,
+              "hi": 0.1614
+            },
+            {
+              "value": 0.1432,
+              "lo": 0.1384,
+              "hi": 0.1481
+            },
+            {
+              "value": 0.1278,
+              "lo": 0.1232,
+              "hi": 0.1324
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.6192,
+            "lo": 1.5475,
+            "hi": 1.6941
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.371,
+            "lo": 0.3627,
+            "hi": 0.3794
+          },
+          "gamesWithLeader": 12843,
+          "fair": 0.1667
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.5566,
+            "lo": 0.5493,
+            "hi": 0.5639
+          },
+          "gamesWithMonopoly": 17966,
+          "medianRound": 17
+        },
+        "m4_reclaimsPerGame": 0.9369,
+        "m5_length": {
+          "earlyEndRate": 0.0316,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.0668,
+          "round10": 0.0914,
+          "round20": 0.1408,
+          "round30": 0.214,
+          "round40": 0.2967,
+          "final": 0.3128
+        },
+        "extras": {
+          "buyoutsPerGame": 4.8162,
+          "auctionsPerGame": 2.252,
+          "auctionSoldRate": 0.9948,
+          "distressSalesPerGame": 5.3389,
+          "bankBuysPerGame": 0.4659
+        }
+      },
+      "metrics4p": {
+        "games": 20000,
+        "players": 4,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2828,
+              "lo": 0.2766,
+              "hi": 0.2891
+            },
+            {
+              "value": 0.2619,
+              "lo": 0.2558,
+              "hi": 0.268
+            },
+            {
+              "value": 0.2314,
+              "lo": 0.2256,
+              "hi": 0.2373
+            },
+            {
+              "value": 0.224,
+              "lo": 0.2182,
+              "hi": 0.2298
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.2628,
+            "lo": 1.2206,
+            "hi": 1.3064
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.4466,
+            "lo": 0.4382,
+            "hi": 0.455
+          },
+          "gamesWithLeader": 13413,
+          "fair": 0.25
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.5404,
+            "lo": 0.533,
+            "hi": 0.5478
+          },
+          "gamesWithMonopoly": 17335,
+          "medianRound": 18
+        },
+        "m4_reclaimsPerGame": 0.2082,
+        "m5_length": {
+          "earlyEndRate": 0.026,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.055,
+          "round10": 0.0736,
+          "round20": 0.1065,
+          "round30": 0.153,
+          "round40": 0.2208,
+          "final": 0.233
+        },
+        "extras": {
+          "buyoutsPerGame": 1.8427,
+          "auctionsPerGame": 6.3072,
+          "auctionSoldRate": 0.9785,
+          "distressSalesPerGame": 4.8374,
+          "bankBuysPerGame": 1.7285
+        }
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": true,
+        "m5": false,
+        "passed": 1,
+        "distance": 2.1977
+      },
+      "metrics": {
+        "games": 20000,
+        "players": 6,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2085,
+              "lo": 0.2029,
+              "hi": 0.2141
+            },
+            {
+              "value": 0.1897,
+              "lo": 0.1843,
+              "hi": 0.1952
+            },
+            {
+              "value": 0.1757,
+              "lo": 0.1705,
+              "hi": 0.181
+            },
+            {
+              "value": 0.158,
+              "lo": 0.153,
+              "hi": 0.1631
+            },
+            {
+              "value": 0.1407,
+              "lo": 0.1359,
+              "hi": 0.1456
+            },
+            {
+              "value": 0.1275,
+              "lo": 0.1229,
+              "hi": 0.1321
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.6355,
+            "lo": 1.5632,
+            "hi": 1.7112
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.3761,
+            "lo": 0.3678,
+            "hi": 0.3846
+          },
+          "gamesWithLeader": 12862,
+          "fair": 0.1667
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.5482,
+            "lo": 0.5409,
+            "hi": 0.5555
+          },
+          "gamesWithMonopoly": 17965,
+          "medianRound": 17
+        },
+        "m4_reclaimsPerGame": 1.3029,
+        "m5_length": {
+          "earlyEndRate": 0.029,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.0666,
+          "round10": 0.0906,
+          "round20": 0.1388,
+          "round30": 0.2095,
+          "round40": 0.2896,
+          "final": 0.3047
+        },
+        "extras": {
+          "buyoutsPerGame": 5.6212,
+          "auctionsPerGame": 2.2409,
+          "auctionSoldRate": 0.9945,
+          "distressSalesPerGame": 5.1101,
+          "bankBuysPerGame": 0.4503
+        }
+      },
+      "metrics4p": {
+        "games": 20000,
+        "players": 4,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2815,
+              "lo": 0.2753,
+              "hi": 0.2878
+            },
+            {
+              "value": 0.2605,
+              "lo": 0.2544,
+              "hi": 0.2666
+            },
+            {
+              "value": 0.2319,
+              "lo": 0.2261,
+              "hi": 0.2378
+            },
+            {
+              "value": 0.2262,
+              "lo": 0.2204,
+              "hi": 0.232
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.2447,
+            "lo": 1.2033,
+            "hi": 1.2876
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.4494,
+            "lo": 0.441,
+            "hi": 0.4579
+          },
+          "gamesWithLeader": 13410,
+          "fair": 0.25
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.5396,
+            "lo": 0.5321,
+            "hi": 0.547
+          },
+          "gamesWithMonopoly": 17351,
+          "medianRound": 18
+        },
+        "m4_reclaimsPerGame": 0.3152,
+        "m5_length": {
+          "earlyEndRate": 0.0223,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.055,
+          "round10": 0.0731,
+          "round20": 0.1056,
+          "round30": 0.1511,
+          "round40": 0.2188,
+          "final": 0.2295
+        },
+        "extras": {
+          "buyoutsPerGame": 2.0425,
+          "auctionsPerGame": 6.2828,
+          "auctionSoldRate": 0.9818,
+          "distressSalesPerGame": 4.7118,
+          "bankBuysPerGame": 1.6909
+        }
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 1.9434
+      },
+      "metrics": {
+        "games": 20000,
+        "players": 6,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2025,
+              "lo": 0.197,
+              "hi": 0.2081
+            },
+            {
+              "value": 0.1911,
+              "lo": 0.1857,
+              "hi": 0.1966
+            },
+            {
+              "value": 0.1776,
+              "lo": 0.1723,
+              "hi": 0.1829
+            },
+            {
+              "value": 0.1543,
+              "lo": 0.1494,
+              "hi": 0.1594
+            },
+            {
+              "value": 0.144,
+              "lo": 0.1392,
+              "hi": 0.1489
+            },
+            {
+              "value": 0.1306,
+              "lo": 0.126,
+              "hi": 0.1353
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.5505,
+            "lo": 1.4821,
+            "hi": 1.6221
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.3556,
+            "lo": 0.3475,
+            "hi": 0.3639
+          },
+          "gamesWithLeader": 13010,
+          "fair": 0.1667
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.5092,
+            "lo": 0.5021,
+            "hi": 0.5164
+          },
+          "gamesWithMonopoly": 18928,
+          "medianRound": 16
+        },
+        "m4_reclaimsPerGame": 1.509,
+        "m5_length": {
+          "earlyEndRate": 0.0346,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.0701,
+          "round10": 0.0918,
+          "round20": 0.1429,
+          "round30": 0.2233,
+          "round40": 0.3124,
+          "final": 0.3295
+        },
+        "extras": {
+          "buyoutsPerGame": 7.1098,
+          "auctionsPerGame": 1.7281,
+          "auctionSoldRate": 0.9922,
+          "distressSalesPerGame": 5.837,
+          "bankBuysPerGame": 0.3413
+        }
+      },
+      "metrics4p": {
+        "games": 20000,
+        "players": 4,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2771,
+              "lo": 0.2709,
+              "hi": 0.2833
+            },
+            {
+              "value": 0.2653,
+              "lo": 0.2592,
+              "hi": 0.2714
+            },
+            {
+              "value": 0.2375,
+              "lo": 0.2316,
+              "hi": 0.2434
+            },
+            {
+              "value": 0.2202,
+              "lo": 0.2145,
+              "hi": 0.226
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.2584,
+            "lo": 1.2159,
+            "hi": 1.3024
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.4285,
+            "lo": 0.4202,
+            "hi": 0.4368
+          },
+          "gamesWithLeader": 13683,
+          "fair": 0.25
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.5407,
+            "lo": 0.5336,
+            "hi": 0.5479
+          },
+          "gamesWithMonopoly": 18660,
+          "medianRound": 17
+        },
+        "m4_reclaimsPerGame": 0.4411,
+        "m5_length": {
+          "earlyEndRate": 0.0377,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.0589,
+          "round10": 0.0746,
+          "round20": 0.1042,
+          "round30": 0.1603,
+          "round40": 0.2396,
+          "final": 0.2564
+        },
+        "extras": {
+          "buyoutsPerGame": 3.7175,
+          "auctionsPerGame": 4.7904,
+          "auctionSoldRate": 0.9649,
+          "distressSalesPerGame": 5.4163,
+          "bankBuysPerGame": 1.7178
+        }
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.124
+      },
+      "metrics": {
+        "games": 20000,
+        "players": 6,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.2048,
+              "lo": 0.1993,
+              "hi": 0.2104
+            },
+            {
+              "value": 0.1907,
+              "lo": 0.1853,
+              "hi": 0.1962
+            },
+            {
+              "value": 0.1714,
+              "lo": 0.1662,
+              "hi": 0.1766
+            },
+            {
+              "value": 0.1553,
+              "lo": 0.1503,
+              "hi": 0.1604
+            },
+            {
+              "value": 0.1452,
+              "lo": 0.1403,
+              "hi": 0.1501
+            },
+            {
+              "value": 0.1327,
+              "lo": 0.1281,
+              "hi": 0.1375
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.5433,
+            "lo": 1.4758,
+            "hi": 1.6139
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.3466,
+            "lo": 0.3386,
+            "hi": 0.3546
+          },
+          "gamesWithLeader": 13643,
+          "fair": 0.1667
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.5488,
+            "lo": 0.5418,
+            "hi": 0.5558
+          },
+          "gamesWithMonopoly": 19242,
+          "medianRound": 15
+        },
+        "m4_reclaimsPerGame": 1.7396,
+        "m5_length": {
+          "earlyEndRate": 0.0519,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.0512,
+          "round10": 0.0773,
+          "round20": 0.144,
+          "round30": 0.2439,
+          "round40": 0.3489,
+          "final": 0.3725
+        },
+        "extras": {
+          "buyoutsPerGame": 7.5831,
+          "auctionsPerGame": 0.6887,
+          "auctionSoldRate": 0.9838,
+          "distressSalesPerGame": 7.1562,
+          "bankBuysPerGame": 0.4452
+        }
+      },
+      "metrics4p": {
+        "games": 20000,
+        "players": 4,
+        "m1_seatBias": {
+          "winRateBySeat": [
+            {
+              "value": 0.282,
+              "lo": 0.2758,
+              "hi": 0.2882
+            },
+            {
+              "value": 0.2611,
+              "lo": 0.255,
+              "hi": 0.2672
+            },
+            {
+              "value": 0.2323,
+              "lo": 0.2265,
+              "hi": 0.2382
+            },
+            {
+              "value": 0.2247,
+              "lo": 0.219,
+              "hi": 0.2305
+            }
+          ],
+          "firstOverLast": {
+            "value": 1.2548,
+            "lo": 1.2129,
+            "hi": 1.2981
+          }
+        },
+        "m2_earlyLandLeader": {
+          "winRate": {
+            "value": 0.3943,
+            "lo": 0.3863,
+            "hi": 0.4024
+          },
+          "gamesWithLeader": 14176,
+          "fair": 0.25
+        },
+        "m3_firstMonopoly": {
+          "winRate": {
+            "value": 0.541,
+            "lo": 0.5339,
+            "hi": 0.5481
+          },
+          "gamesWithMonopoly": 18894,
+          "medianRound": 16
+        },
+        "m4_reclaimsPerGame": 0.5928,
+        "m5_length": {
+          "earlyEndRate": 0.0681,
+          "medianRounds": 40
+        },
+        "gini": {
+          "round5": 0.043,
+          "round10": 0.063,
+          "round20": 0.1046,
+          "round30": 0.1709,
+          "round40": 0.2532,
+          "final": 0.2815
+        },
+        "extras": {
+          "buyoutsPerGame": 4.4869,
+          "auctionsPerGame": 2.9314,
+          "auctionSoldRate": 0.9515,
+          "distressSalesPerGame": 6.5953,
+          "bankBuysPerGame": 2.295
+        }
+      }
+    }
+  ],
+  "screened": [
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": true,
+        "m5": false,
+        "passed": 1,
+        "distance": 2.1909
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": true,
+        "m5": false,
+        "passed": 1,
+        "distance": 2.2398
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "buyout_base": 3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": true,
+        "m5": false,
+        "passed": 1,
+        "distance": 2.2827
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": true,
+        "m5": false,
+        "passed": 1,
+        "distance": 2.3418
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.2656
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.3131
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.3752
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.4321
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.4478
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.4784
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.5097
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.5407
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "buyout_base": 1.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.6323
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.6494
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.6732
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.6919
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.697
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.7431
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 250,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.8022
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.8391
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.8683
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.8747
+      }
+    },
+    {
+      "overrides": {
+        "buyout_base": 2.5,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.8829
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.8973
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_base": 1.5,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.9003
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_step": 1
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.9369
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_base": 3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.9577
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 0,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 2.9955
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.0019
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.0238
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0.3,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.0412
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.0442
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.0572
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.0582
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "buyout_step": 1,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.0996
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "buyout_base": 1.5,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.2022
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.2031
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.2344
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.2382
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.2454
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "buyout_base": 2.5,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.2658
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.2822
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.2928
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.3055
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.3619
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.3737
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.4054
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.481
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.4926
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.5104
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "buyout_base": 1.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.5295
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.5301
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0.3,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.566
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.5711
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.5949
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.6003
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.6679
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.6946
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.696
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.6974
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.7179
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 40
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.7205
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "buyout_base": 2.5,
+        "buyout_step": 1,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.7219
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 1
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.762
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 1
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.7718
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.7775
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.7871
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.8349
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.8451
+      }
+    },
+    {
+      "overrides": {},
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.8843
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.9063
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.9482
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 3.9863
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.0774
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.089
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "hotel_blocks_buyout": false
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.0957
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.115
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.1249
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.146
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.1686
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "buyout_base": 2.5,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.1846
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.2095
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.2347
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.275
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.31
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "buyout_base": 2.5,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.3238
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.3775
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.42
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 250,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.4255
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.4983
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "auction_min_bid_ratio": 0,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.5262
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.664
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 2.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.6751
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.6849
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.6854
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 2.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.722
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.7333
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.7469
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.7726
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.8755
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 4.9165
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.0679
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_step": 0,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.3642
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.4142
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.4193
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "buyout_base": 2.5,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.5762
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.6789
+      }
+    },
+    {
+      "overrides": {
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.7501
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 1200,
+        "pass_go_bonus": 250,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.8893
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 150,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 5.9438
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.0762
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.389
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.5206
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0,
+        "buyout_base": 1.5,
+        "buyout_step": 1,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.5389
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "auction_min_bid_ratio": 0,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.6339
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.7375
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "buyout_base": 3,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.6,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.808
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "hotel_blocks_buyout": false,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.8883
+      }
+    },
+    {
+      "overrides": {
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 1.5,
+        "buyout_step": 0,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.9097
+      }
+    },
+    {
+      "overrides": {
+        "starting_cash": 2000,
+        "pass_go_bonus": 250,
+        "auction_min_bid_ratio": 0.3,
+        "buyout_base": 3,
+        "buyout_step": 0.25,
+        "hotel_blocks_buyout": false,
+        "mortgage_ratio": 0.3,
+        "max_rounds": 80
+      },
+      "gate": {
+        "m1": false,
+        "m2": false,
+        "m3": false,
+        "m4": false,
+        "m5": false,
+        "passed": 0,
+        "distance": 6.9893
+      }
+    }
+  ]
+}

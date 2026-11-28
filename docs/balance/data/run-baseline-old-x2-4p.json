@@ -1,0 +1,118 @@
+{
+  "rules": {
+    "players_min": 3,
+    "players_max": 6,
+    "starting_cash": 1500,
+    "pass_go_bonus": 200,
+    "auction_min_bid_ratio": 0.1,
+    "bid_timeout_sec": 30,
+    "buyout_base": 2,
+    "buyout_step": 0,
+    "house_sell_ratio": 0.5,
+    "jail_fine": 50,
+    "mortgage_ratio": 0.5,
+    "max_rounds": 60,
+    "land_tax_interval": 0,
+    "land_tax_rate": 0,
+    "auction_on_decline": false,
+    "hotel_blocks_buyout": true,
+    "rules_version": "baseline-old-x2",
+    "board_file": "board.json",
+    "cards_file": "cards.json",
+    "build_mode": "monopoly"
+  },
+  "players": 4,
+  "games": 20000,
+  "seed": "gate1",
+  "bots": {},
+  "metrics": {
+    "games": 20000,
+    "players": 4,
+    "m1_seatBias": {
+      "winRateBySeat": [
+        {
+          "value": 0.2835,
+          "lo": 0.2773,
+          "hi": 0.2898
+        },
+        {
+          "value": 0.2652,
+          "lo": 0.2591,
+          "hi": 0.2714
+        },
+        {
+          "value": 0.2383,
+          "lo": 0.2324,
+          "hi": 0.2442
+        },
+        {
+          "value": 0.2131,
+          "lo": 0.2074,
+          "hi": 0.2188
+        }
+      ],
+      "firstOverLast": {
+        "value": 1.3307,
+        "lo": 1.2855,
+        "hi": 1.3775
+      }
+    },
+    "m2_earlyLandLeader": {
+      "winRate": {
+        "value": 0.4014,
+        "lo": 0.3934,
+        "hi": 0.4094
+      },
+      "gamesWithLeader": 14463,
+      "fair": 0.25
+    },
+    "m3_firstMonopoly": {
+      "winRate": {
+        "value": 0.5587,
+        "lo": 0.5518,
+        "hi": 0.5656
+      },
+      "gamesWithMonopoly": 19969,
+      "medianRound": 17
+    },
+    "m4_reclaimsPerGame": 3.1447,
+    "m5_comeback": {
+      "rate": {
+        "value": 0.4753,
+        "lo": 0.4684,
+        "hi": 0.4823
+      },
+      "gamesWithLeader": 19973
+    },
+    "m5_length": {
+      "earlyEndRate": 0.2971,
+      "medianRounds": 60
+    },
+    "gini": {
+      "round5": 0.0471,
+      "round10": 0.064,
+      "round20": 0.1025,
+      "round30": 0.1689,
+      "round40": 0.2601,
+      "round50": 0.3418,
+      "round60": 0.4066,
+      "final": 0.4962
+    },
+    "extras": {
+      "buyoutsPerGame": 10.5762,
+      "auctionsPerGame": 0,
+      "auctionSoldRate": 0,
+      "distressSalesPerGame": 15.7586,
+      "bankBuysPerGame": 3.7832
+    }
+  },
+  "gate": {
+    "m1": false,
+    "m2": false,
+    "m3": false,
+    "m4": false,
+    "m5": true,
+    "passed": 1,
+    "distance": 2.3228
+  }
+}

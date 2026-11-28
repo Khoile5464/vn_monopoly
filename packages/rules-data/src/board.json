@@ -1,0 +1,310 @@
+{
+  "version": "0.1.0",
+  "note": "Giá, tiền thuê, giá xây theo bản Mỹ (R-02). Tên ô là chỗ tạm.",
+  "tiles": [
+    {
+      "kind": "go",
+      "id": "go",
+      "name": "Xuất phát"
+    },
+    {
+      "kind": "property",
+      "id": "ha_giang",
+      "name": "Hà Giang",
+      "group": "brown",
+      "price": 60,
+      "rent": [2, 10, 30, 90, 160, 250],
+      "houseCost": 50
+    },
+    {
+      "kind": "community",
+      "id": "kv1",
+      "name": "Khí vận"
+    },
+    {
+      "kind": "property",
+      "id": "cao_bang",
+      "name": "Cao Bằng",
+      "group": "brown",
+      "price": 60,
+      "rent": [4, 20, 60, 180, 320, 450],
+      "houseCost": 50
+    },
+    {
+      "kind": "tax",
+      "id": "tax_income",
+      "name": "Thuế thu nhập",
+      "amount": 200,
+      "taxType": "income"
+    },
+    {
+      "kind": "station",
+      "id": "bx_bac",
+      "name": "Bến xe miền Bắc",
+      "price": 200,
+      "rent": [25, 50, 100, 200]
+    },
+    {
+      "kind": "property",
+      "id": "lai_chau",
+      "name": "Lai Châu",
+      "group": "light_blue",
+      "price": 100,
+      "rent": [6, 30, 90, 270, 400, 550],
+      "houseCost": 50
+    },
+    {
+      "kind": "chance",
+      "id": "ch1",
+      "name": "Cơ hội"
+    },
+    {
+      "kind": "property",
+      "id": "dien_bien",
+      "name": "Điện Biên",
+      "group": "light_blue",
+      "price": 100,
+      "rent": [6, 30, 90, 270, 400, 550],
+      "houseCost": 50
+    },
+    {
+      "kind": "property",
+      "id": "son_la",
+      "name": "Sơn La",
+      "group": "light_blue",
+      "price": 120,
+      "rent": [8, 40, 100, 300, 450, 600],
+      "houseCost": 50
+    },
+    {
+      "kind": "jail",
+      "id": "jail",
+      "name": "Nhà tù / Thăm tù"
+    },
+    {
+      "kind": "property",
+      "id": "lao_cai",
+      "name": "Lào Cai",
+      "group": "pink",
+      "price": 140,
+      "rent": [10, 50, 150, 450, 625, 750],
+      "houseCost": 100
+    },
+    {
+      "kind": "utility",
+      "id": "cty_dien",
+      "name": "Công ty Điện lực",
+      "price": 150,
+      "rent": [4, 10]
+    },
+    {
+      "kind": "property",
+      "id": "yen_bai",
+      "name": "Yên Bái",
+      "group": "pink",
+      "price": 140,
+      "rent": [10, 50, 150, 450, 625, 750],
+      "houseCost": 100
+    },
+    {
+      "kind": "property",
+      "id": "tuyen_quang",
+      "name": "Tuyên Quang",
+      "group": "pink",
+      "price": 160,
+      "rent": [12, 60, 180, 500, 700, 900],
+      "houseCost": 100
+    },
+    {
+      "kind": "station",
+      "id": "bx_trung",
+      "name": "Bến xe miền Trung",
+      "price": 200,
+      "rent": [25, 50, 100, 200]
+    },
+    {
+      "kind": "property",
+      "id": "thai_nguyen",
+      "name": "Thái Nguyên",
+      "group": "orange",
+      "price": 180,
+      "rent": [14, 70, 200, 550, 750, 950],
+      "houseCost": 100
+    },
+    {
+      "kind": "community",
+      "id": "kv2",
+      "name": "Khí vận"
+    },
+    {
+      "kind": "property",
+      "id": "nghe_an",
+      "name": "Nghệ An",
+      "group": "orange",
+      "price": 180,
+      "rent": [14, 70, 200, 550, 750, 950],
+      "houseCost": 100
+    },
+    {
+      "kind": "property",
+      "id": "thanh_hoa",
+      "name": "Thanh Hoá",
+      "group": "orange",
+      "price": 200,
+      "rent": [16, 80, 220, 600, 800, 1000],
+      "houseCost": 100
+    },
+    {
+      "kind": "free_parking",
+      "id": "parking",
+      "name": "Bãi đỗ xe miễn phí"
+    },
+    {
+      "kind": "property",
+      "id": "hue",
+      "name": "Huế",
+      "group": "red",
+      "price": 220,
+      "rent": [18, 90, 250, 700, 875, 1050],
+      "houseCost": 150
+    },
+    {
+      "kind": "chance",
+      "id": "ch2",
+      "name": "Cơ hội"
+    },
+    {
+      "kind": "property",
+      "id": "quang_nam",
+      "name": "Quảng Nam",
+      "group": "red",
+      "price": 220,
+      "rent": [18, 90, 250, 700, 875, 1050],
+      "houseCost": 150
+    },
+    {
+      "kind": "property",
+      "id": "khanh_hoa",
+      "name": "Khánh Hoà",
+      "group": "red",
+      "price": 240,
+      "rent": [20, 100, 300, 750, 925, 1100],
+      "houseCost": 150
+    },
+    {
+      "kind": "station",
+      "id": "bx_tay",
+      "name": "Bến xe miền Tây",
+      "price": 200,
+      "rent": [25, 50, 100, 200]
+    },
+    {
+      "kind": "property",
+      "id": "can_tho",
+      "name": "Cần Thơ",
+      "group": "yellow",
+      "price": 260,
+      "rent": [22, 110, 330, 800, 975, 1150],
+      "houseCost": 150
+    },
+    {
+      "kind": "property",
+      "id": "quang_ninh",
+      "name": "Quảng Ninh",
+      "group": "yellow",
+      "price": 260,
+      "rent": [22, 110, 330, 800, 975, 1150],
+      "houseCost": 150
+    },
+    {
+      "kind": "utility",
+      "id": "cty_nuoc",
+      "name": "Công ty Cấp nước",
+      "price": 150,
+      "rent": [4, 10]
+    },
+    {
+      "kind": "property",
+      "id": "hai_phong",
+      "name": "Hải Phòng",
+      "group": "yellow",
+      "price": 280,
+      "rent": [24, 120, 360, 850, 1025, 1200],
+      "houseCost": 150
+    },
+    {
+      "kind": "go_to_jail",
+      "id": "go_to_jail",
+      "name": "Vào tù"
+    },
+    {
+      "kind": "property",
+      "id": "binh_duong",
+      "name": "Bình Dương",
+      "group": "green",
+      "price": 300,
+      "rent": [26, 130, 390, 900, 1100, 1275],
+      "houseCost": 200
+    },
+    {
+      "kind": "property",
+      "id": "dong_nai",
+      "name": "Đồng Nai",
+      "group": "green",
+      "price": 300,
+      "rent": [26, 130, 390, 900, 1100, 1275],
+      "houseCost": 200
+    },
+    {
+      "kind": "community",
+      "id": "kv3",
+      "name": "Khí vận"
+    },
+    {
+      "kind": "property",
+      "id": "da_nang",
+      "name": "Đà Nẵng",
+      "group": "green",
+      "price": 320,
+      "rent": [28, 150, 450, 1000, 1200, 1400],
+      "houseCost": 200
+    },
+    {
+      "kind": "station",
+      "id": "bx_nam",
+      "name": "Bến xe miền Nam",
+      "price": 200,
+      "rent": [25, 50, 100, 200]
+    },
+    {
+      "kind": "chance",
+      "id": "ch3",
+      "name": "Cơ hội"
+    },
+    {
+      "kind": "property",
+      "id": "ha_noi",
+      "name": "Hà Nội",
+      "group": "dark_blue",
+      "price": 350,
+      "rent": [35, 175, 500, 1100, 1300, 1500],
+      "houseCost": 200
+    },
+    {
+      "kind": "tax",
+      "id": "tax_luxury",
+      "name": "Thuế tài sản",
+      "amount": 100,
+      "taxType": "asset"
+    },
+    {
+      "kind": "property",
+      "id": "tp_hcm",
+      "name": "TP. Hồ Chí Minh",
+      "group": "dark_blue",
+      "price": 400,
+      "rent": [50, 200, 600, 1400, 1700, 2000],
+      "houseCost": 200
+    }
+  ]
+}
