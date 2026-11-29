@@ -3,6 +3,7 @@ import { nextActor } from '@diato/bots';
 import { useEffect } from 'react';
 import { ActionPanel } from './components/ActionPanel';
 import { Board } from './components/Board';
+import { Feedback, RulesHelp } from './components/Modals';
 import { Setup } from './components/Setup';
 import { Log, Players } from './components/Sidebar';
 import { TileDetail } from './components/TileDetail';
@@ -25,7 +26,22 @@ export function App() {
     return () => clearTimeout(timer);
   }, [game, bots, botDelay, paused, act, anim.busy]);
 
-  if (!game) return <Setup />;
+  const showRules = useGame((s) => s.showRules);
+  const showFeedback = useGame((s) => s.showFeedback);
+  const modals = (
+    <>
+      {showRules && <RulesHelp />}
+      {showFeedback && <Feedback />}
+    </>
+  );
+
+  if (!game)
+    return (
+      <>
+        <Setup />
+        {modals}
+      </>
+    );
 
   // Bàn cờ luôn hiện theo góc nhìn khán giả: giá đấu úp của mọi người bị che.
   const view = viewFor(game, 'spectator');
@@ -59,6 +75,7 @@ export function App() {
           </div>
         }
       />
+      {modals}
       <aside className="side">
         <Controls />
         <Players view={view} />
@@ -69,6 +86,7 @@ export function App() {
 }
 
 function Controls() {
+  const { setShowRules, setShowFeedback } = useGame();
   const { botDelay, setBotDelay, paused, togglePause, reset, rulesKey, camera, toggleCamera } =
     useGame();
   return (
@@ -87,6 +105,8 @@ function Controls() {
         <input type="checkbox" checked={camera} onChange={toggleCamera} /> Camera theo quân
       </label>
       <button onClick={togglePause}>{paused ? '▶ Tiếp tục' : '⏸ Tạm dừng'}</button>
+      <button onClick={() => setShowRules(true)}>📖 Luật chơi</button>
+      <button onClick={() => setShowFeedback(true)}>💬 Góp ý / báo lỗi</button>
       <button
         className="subtle"
         onClick={() => confirm('Bỏ ván này và về màn hình tạo ván?') && reset()}

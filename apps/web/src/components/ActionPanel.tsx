@@ -111,7 +111,10 @@ export function ActionPanel({ game }: { game: GameState }) {
                 Mua {money(basePrice(game.board.tiles[game.pendingBuy.tileIndex]!))}
               </button>
             ) : (
-              <button disabled>Không đủ tiền mua</button>
+              <button disabled>
+                Không đủ tiền mua (thiếu{' '}
+                {money(basePrice(game.board.tiles[game.pendingBuy.tileIndex]!) - me.cash)})
+              </button>
             )}
             <button onClick={() => act({ type: 'DECLINE', playerId: actor })}>
               {game.config.auction_on_decline ? 'Từ chối → đưa ra đấu giá úp' : 'Từ chối'}

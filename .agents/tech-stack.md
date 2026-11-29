@@ -28,9 +28,9 @@
 | HTTP API (phòng, tài khoản) | Fastify | 5 | S5 | Backend dev |
 | Cơ sở dữ liệu | PostgreSQL + Drizzle ORM + drizzle-kit migration | 16+ | S5 | Backend dev |
 | Unit / property test | Vitest + fast-check | 3+ / 4 | S1 | Mọi dev |
-| E2E | Playwright | 1.x | S3 | Frontend + QA |
 | CI | GitHub Actions (lint, typecheck, test, golden, build; < 10 phút) | — | S0 | Tech lead |
-| Preview / staging web | Vercel hoặc Cloudflare Pages (preview mỗi PR) | — | S1 | Tech lead |
+| Triển khai web MVP | GitHub Pages qua GitHub Actions (`deploy.yml`, sau khi CI xanh) — D-001 | — | S0+ | Tech lead |
+| E2E | Playwright (`apps/web/e2e`): ván toàn bot, đấu giá không lộ giá, lưu/tiếp tục, luật + góp ý | 1.56 | S0+ | Frontend + QA |
 | Hosting server | Fly.io hoặc Railway (cần WebSocket bền) | — | S5 | Backend dev |
 | Postgres hosted | Neon hoặc Supabase | — | S5 | Backend dev |
 | Theo dõi lỗi | Sentry (gắn `seed` + `rulesVersion` + `actionIndex` vào mọi lỗi) | — | S6 | Backend dev |

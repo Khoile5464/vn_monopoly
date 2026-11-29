@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PLAYER_COLORS } from '../format';
+import { loadSession } from '../session';
 import { RULE_OPTIONS, useGame } from '../store';
 import type { SeatConfig } from '../store';
 
@@ -14,6 +15,9 @@ const DEFAULT_SEATS: SeatConfig[] = [
 
 export function Setup() {
   const start = useGame((s) => s.start);
+  const resume = useGame((s) => s.resume);
+  const setShowRules = useGame((s) => s.setShowRules);
+  const [saved] = useState(() => loadSession());
   const [count, setCount] = useState(4);
   const [seats, setSeats] = useState(DEFAULT_SEATS);
   const [rules, setRules] = useState<string>('v0.3');
@@ -25,7 +29,23 @@ export function Setup() {
 
   return (
     <div className="setup">
-      <h1>Cờ Tỷ Phú Địa Tô</h1>
+      <h1>
+        Cờ Tỷ Phú Địa Tô <span className="tag">bản thử nghiệm</span>
+      </h1>
+      {saved && (
+        <div className="card resume">
+          <p>
+            Bạn có một ván đang chơi dở ({saved.seats.length} người, luật {saved.rulesKey},{' '}
+            {saved.actions.length} nước đi).
+          </p>
+          <button className="primary" onClick={() => resume()}>
+            ▶ Chơi tiếp ván đang dở
+          </button>
+        </div>
+      )}
+      <button className="link left" onClick={() => setShowRules(true)}>
+        📖 Xem luật chơi nhanh
+      </button>
       <p className="muted">
         Bản thử nghiệm (khối xám). Chơi chung một máy, ghế nào cũng có thể để bot chơi.
       </p>
@@ -60,7 +80,13 @@ export function Setup() {
 
       <label className="field">
         Bộ luật
-        <select value={rules} onChange={(e) => setRules(e.target.value)}>
+        <select
+          value={rules}
+          onChange={(e) => {
+            setRules(e.target.value);
+            useGame.setState({ rulesKey: e.target.value });
+          }}
+        >
           {RULE_OPTIONS.map((r) => (
             <option key={r.key} value={r.key}>
               {r.label}

@@ -1,7 +1,7 @@
 {
   "name": "dia-to",
   "private": true,
-  "description": "Cờ Tỷ Phú Địa Tô — monorepo",
+  "description": "C\u1edd T\u1ef7 Ph\u00fa \u0110\u1ecba T\u00f4 \u2014 monorepo",
   "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=22.12"
@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "sim": "pnpm --filter @diato/sim-cli run build && node packages/sim-cli/dist/cli.mjs",
-    "dev": "pnpm --filter @diato/web dev"
+    "dev": "pnpm --filter @diato/web dev",
+    "e2e": "pnpm --filter @diato/web e2e"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

@@ -10,6 +10,7 @@ Nov 28, 2026 · @Khoi Le
 > - 2026-11-29 (bản 5, Game designer chốt): trong giá mua lại, **phần nhà nhân cùng hệ số với phần đất** (`buyout_houses_scaled` = true ở v0.2). Lý do: khi ô nào cũng xây được, nhà tính ×1 khiến mua lại ô có nhà quá hời.
 > - 2026-11-29 (đang thử, chưa chốt): **v0.3 nháp** = v0.2 + giá mua lại lần đầu 3× (`rules.v0_3.json`). Bù theo thứ tự đi đã thử nhưng **Game designer không chấp nhận** (giữ quyết định ban đầu: không bù tiền theo thứ tự đi); tham số `seat_bonus` giữ ở 0 chỉ để mô phỏng tham khảo. Xem `docs/balance/2026-11-29-v0.3-draft.md`.
 > - 2026-11-29 (bản 6, Game designer chốt cho v0.3): **đủ bộ màu thì mọi ô trong bộ thu thuê ×2, kể cả ô có nhà** (`monopoly_rent_all`); **thuế thu nhập tăng lên 50%** (lý do: lâu lâu mới dẫm vào). Phương án thay thế "20% tiền mặt" có sẵn qua `income_tax_base` = `cash` để so sánh.
+> - 2026-11-29 (quyết định D-001, PO): **tạm hoãn Cổng 1**, ưu tiên MVP + triển khai cho người chơi thật; cân bằng tiếp bằng phản hồi người chơi và mở rộng cơ chế (thẻ Cơ hội/Khí vận, cơ chế mua đất). Xem `docs/decisions/D-001-mvp-before-balance-gate.md`.
 
 ## Tóm tắt
 
@@ -384,6 +385,8 @@ Backlog gồm 9 epic, sắp theo giai đoạn. Giả định là một đội 4�
 | E7-5 | Giao diện điện thoại | Chơi trọn ván trên màn hình rộng 375 px | Must | 3 |
 | E7-6 | Khả năng tiếp cận | Tương phản WCAG AA; chơi được bằng bàn phím; chủ đất phân biệt được không chỉ bằng màu | Should | 3 |
 | E9-7 | Ô thuế chia lại: trích `tax_square_share_ratio` % tiền nộp ở ô thuế (200 / 100), chia đều cho những người chơi còn lại | Qua đề xuất, mô phỏng và playtest; so 6 chỉ số với bản không chia | Could | 4 |
+| E9-8 | Mở rộng thẻ Cơ hội / Khí vận: nhiều loại phần thưởng và sự kiện hơn, tạo tò mò, chờ đợi (ví dụ thẻ giữ lại dùng sau, sự kiện thị trường ảnh hưởng cả bàn) | Mỗi bộ thẻ mới kiểm nhanh bằng simulator (không làm tệ 6 chỉ số) rồi playtest | Should | 1–2 |
+| E9-9 | Cơ chế khi mua đất (ví dụ ưu đãi, rủi ro, lựa chọn khi mua) để cân bằng gom đất sớm | Như E9-8 | Should | 1–2 |
 | E9-x | Mở rộng: trao đổi đất có thuế, chế độ tiền ẩn, chế độ Harberger, thẻ sự kiện khủng hoảng, tài khoản và lịch sử, chế độ lớp học cho giáo viên | Mỗi mục phải qua đề xuất, mô phỏng và playtest trước khi vào sprint | Could | 4 |
 
 ## Mô hình Agile

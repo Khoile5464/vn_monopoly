@@ -5,3 +5,5 @@ docs
 .agents
 *.md
 .impeccable
+test-results
+playwright-report

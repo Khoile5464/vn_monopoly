@@ -17,6 +17,7 @@ Game cờ tỷ phú bản web: luật Monopoly + mua lại bắt buộc kiểu C
 pnpm install        # cài phụ thuộc
 pnpm dev            # mở giao diện thử: http://localhost:5173
 pnpm check          # lint + typecheck + test cho mọi package (giống CI)
+pnpm e2e            # test giao diện bằng Playwright (lần đầu: pnpm --filter @diato/web exec playwright install chromium)
 pnpm test           # chỉ test
 pnpm format         # Prettier
 
@@ -25,6 +26,15 @@ pnpm sim run   --rules v0.1 --players 6 --games 20000
 pnpm sim sweep --players 6 --samples 120 --screen 2000 --confirm 20000 --top 5 --out docs/balance/data
 pnpm sim skill --rules v0.1 --players 4
 ```
+
+## Triển khai bản thử nghiệm
+
+Bản MVP là web tĩnh (engine chạy ngay trong trình duyệt), triển khai bằng GitHub Pages qua `.github/workflows/deploy.yml`:
+
+1. Tạo repo trên GitHub, đẩy nhánh `main` lên.
+2. Settings → Pages → Build and deployment → Source: **GitHub Actions** (làm một lần).
+3. (Tuỳ chọn) Settings → Secrets and variables → Actions → Variables: thêm `FEEDBACK_URL` (ví dụ link Google Form) để nút góp ý trong game mở form đó.
+4. Mỗi lần `main` có commit mới và CI xanh, bản mới tự lên `https://<tài-khoản>.github.io/<tên-repo>/`.
 
 ## Cấu trúc
 

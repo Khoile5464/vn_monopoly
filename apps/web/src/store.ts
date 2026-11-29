@@ -7,6 +7,8 @@ import type { Action, GameEvent, GameState, PlayerId } from '@diato/engine';
 import { defaultBoard, defaultCards, rulesPresets } from '@diato/rules-data';
 import { create } from 'zustand';
 import { describeEvent } from './format';
+import { clearSession, loadSession, saveSession } from './session';
+import type { Session } from './session';
 
 export interface SeatConfig {
   name: string;
@@ -49,6 +51,11 @@ interface Store {
   /** Hiệu ứng di chuyển + camera (chỉ để hiển thị, không ảnh hưởng luật). */
   anim: AnimState;
   camera: boolean;
+  /** Ván đang chơi dưới dạng cấu hình + action (để lưu và báo lỗi). */
+  session: Session | null;
+  /** Hiện bảng luật chơi / bảng góp ý. */
+  showRules: boolean;
+  showFeedback: boolean;
   start(seats: SeatConfig[], rulesKey: string, seed: string, maxRounds: number): void;
   act(action: Action): void;
   confirmHandoff(id: PlayerId): void;
@@ -57,6 +64,10 @@ interface Store {
   togglePause(): void;
   toggleCamera(): void;
   reset(): void;
+  /** Mở lại ván đã lưu trong trình duyệt. Trả false nếu không có hoặc hỏng. */
+  resume(): boolean;
+  setShowRules(v: boolean): void;
+  setShowFeedback(v: boolean): void;
 }
 
 export interface AnimState {
@@ -90,7 +101,7 @@ let logId = 0;
 
 export const useGame = create<Store>((set, get) => ({
   game: null,
-  rulesKey: 'v0.2',
+  rulesKey: 'v0.3',
   log: [],
   bots: {},
   lastReveal: null,
@@ -101,6 +112,9 @@ export const useGame = create<Store>((set, get) => ({
   paused: false,
   anim: IDLE,
   camera: true,
+  session: null,
+  showRules: false,
+  showFeedback: false,
 
   start(seats, rulesKey, seed, maxRounds) {
     const config = parseRules({ ...(rulesPresets[rulesKey] as object), max_rounds: maxRounds });
@@ -124,7 +138,17 @@ export const useGame = create<Store>((set, get) => ({
       error: null,
       paused: false,
       anim: IDLE,
+      session: {
+        v: 1,
+        rulesKey,
+        seed,
+        maxRounds,
+        seats,
+        actions: [],
+        startedAt: new Date().toISOString(),
+      },
     });
+    saveSession(get().session!);
   },
 
   act(action) {
@@ -144,6 +168,12 @@ export const useGame = create<Store>((set, get) => ({
       handoff: action.type === 'SUBMIT_BID' ? null : get().handoff,
       error: null,
     });
+    const session = get().session;
+    if (session) {
+      const next = { ...session, actions: [...session.actions, action] };
+      set({ session: next });
+      saveSession(next);
+    }
     const moves = r.events.filter((e) => e.type === 'MOVED');
     const ms = stepMs(get().botDelay);
     if (moves.length && ms > 0) void animateMoves(moves, ms);
@@ -169,7 +199,9 @@ export const useGame = create<Store>((set, get) => ({
     set({ camera: !get().camera });
   },
   reset() {
+    clearSession();
     set({
+      session: null,
       game: null,
       log: [],
       lastReveal: null,
@@ -179,9 +211,37 @@ export const useGame = create<Store>((set, get) => ({
       anim: IDLE,
     });
   },
+
+  resume() {
+    const saved = loadSession();
+    if (!saved) return false;
+    try {
+      get().start(saved.seats, saved.rulesKey, saved.seed, saved.maxRounds);
+      let game = get().game!;
+      let log = get().log;
+      for (const a of saved.actions) {
+        const r = step(game, a);
+        if (!r.ok) throw new Error(`${a.type}: ${r.error.code}`);
+        game = r.state;
+        log = [...log, ...toLog(game, r.events)];
+      }
+      set({ game, log: log.slice(-400), session: saved, paused: true });
+      saveSession(saved);
+      return true;
+    } catch {
+      clearSession();
+      get().reset();
+      return false;
+    }
+  },
+  setShowRules(v) {
+    set({ showRules: v });
+  },
+  setShowFeedback(v) {
+    set({ showFeedback: v });
+  },
 }));
 
-/** Cho quân đi từng ô, camera đi theo. Trạng thái luật đã cập nhật xong từ trước. */
 /** Thời gian camera lướt tới chỗ quân trước khi quân bắt đầu đi. */
 const PAN_MS = 450;
 
