@@ -109,12 +109,11 @@ export function ActionPanel({ game }: { game: GameState }) {
           <div className="btns">
             {one('BUY') ? (
               <button className="primary" onClick={() => act({ type: 'BUY', playerId: actor })}>
-                Mua {money(basePrice(game.board.tiles[game.pendingBuy.tileIndex]!))}
+                Mua {money(game.pendingBuy.price)}
               </button>
             ) : (
               <button disabled>
-                Không đủ tiền mua (thiếu{' '}
-                {money(basePrice(game.board.tiles[game.pendingBuy.tileIndex]!) - me.cash)})
+                Không đủ tiền mua (thiếu {money(game.pendingBuy.price - me.cash)})
               </button>
             )}
             <button onClick={() => act({ type: 'DECLINE', playerId: actor })}>

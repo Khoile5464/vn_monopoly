@@ -84,8 +84,9 @@ test('E7-5 + E4-2: chơi trên điện thoại 375 px, không tràn ngang, có b
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await newGame(page, { humans: 1, seed: 'e2e-mobile', rounds: 4 });
-  // Bảng hành động nằm ngoài bàn cờ, bấm được bằng tay.
-  await expect(page.getByRole('button', { name: 'Gieo xúc xắc' })).toBeVisible();
+  // Bảng hành động nằm ngoài bàn cờ, bấm được bằng tay. (Nút đầu tiên tuỳ ván: gieo xúc xắc,
+  // hoặc ra giá nếu bot đi trước rút thẻ Đấu giá khẩn.)
+  await expect(page.locator('.panel .actions button').first()).toBeVisible();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );

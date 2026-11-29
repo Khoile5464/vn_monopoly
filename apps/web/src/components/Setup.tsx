@@ -20,7 +20,7 @@ export function Setup() {
   const [saved] = useState(() => loadSession());
   const [count, setCount] = useState(4);
   const [seats, setSeats] = useState(DEFAULT_SEATS);
-  const [rules, setRules] = useState<string>('v0.3');
+  const [rules, setRules] = useState<string>('v0.4');
   const [maxRounds, setMaxRounds] = useState(40);
   const [seed, setSeed] = useState(() => Math.random().toString(36).slice(2, 8));
 
@@ -30,7 +30,7 @@ export function Setup() {
   return (
     <div className="setup">
       <h1>
-        Cờ Tỷ Phú Địa Tô <span className="tag">bản thử nghiệm</span>
+        Tư Bản <span className="tag">bản thử nghiệm</span>
       </h1>
       {saved && (
         <div className="card resume">

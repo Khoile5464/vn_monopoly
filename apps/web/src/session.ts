@@ -52,7 +52,7 @@ export function buildReport(opts: {
 }): string {
   const { note, session, game, log, error } = opts;
   const lines = [
-    '=== Góp ý / báo lỗi — Cờ Tỷ Phú Địa Tô (bản thử nghiệm) ===',
+    '=== Góp ý / báo lỗi — Tư Bản (bản thử nghiệm) ===',
     `Thời điểm: ${new Date().toISOString()}`,
     `Trình duyệt: ${navigator.userAgent}`,
     '',

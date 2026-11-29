@@ -42,7 +42,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 /** Luật chơi tóm tắt, con số lấy thẳng từ bộ luật đang dùng (không viết cứng). */
 export function RulesHelp() {
   const { game, rulesKey, setShowRules } = useGame();
-  const c: RulesConfig = game?.config ?? parseRules(rulesPresets[rulesKey] ?? rulesPresets['v0.3']);
+  const c: RulesConfig = game?.config ?? parseRules(rulesPresets[rulesKey] ?? rulesPresets['v0.4']);
   const onLanding = c.build_mode === 'on_landing';
   return (
     <Modal

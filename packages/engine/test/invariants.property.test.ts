@@ -2,8 +2,8 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { Rng, applyInPlace, legalActions } from '../src';
-import type { Action, GameEvent, GameState, LegalAction, RulesConfig } from '../src';
-import { newGame } from './helpers';
+import type { Action, CardsDef, GameEvent, GameState, LegalAction, RulesConfig } from '../src';
+import { cards, cardsV2, newGame } from './helpers';
 
 function actorOf(s: GameState): string {
   if (s.phase === 'AUCTION_BIDDING')
@@ -66,8 +66,9 @@ function playRandom(
   n: number,
   maxRounds: number,
   extra: Partial<RulesConfig> = {},
+  cardSet: CardsDef = cards,
 ): GameState {
-  const s = newGame(n, { max_rounds: maxRounds, ...extra }, seed);
+  const s = newGame(n, { max_rounds: maxRounds, ...extra }, seed, cardSet);
   const rng = new Rng(`actions-${seed}`);
   let guard = 0;
   while (s.phase !== 'GAME_OVER') {
@@ -146,4 +147,18 @@ describe('bất biến trên ván ngẫu nhiên (fast-check)', () => {
     const b = playRandom('replay', 4, 30);
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
   });
+
+  it('bất biến giữ nguyên với bộ thẻ E9-8 (luật v0.4)', () => {
+    fc.assert(
+      fc.property(
+        fc.string({ minLength: 1, maxLength: 12 }),
+        fc.integer({ min: 3, max: 6 }),
+        fc.integer({ min: 5, max: 40 }),
+        (seed, n, rounds) => {
+          playRandom(seed, n, rounds, { build_mode: 'on_landing' }, cardsV2);
+        },
+      ),
+      { numRuns: 200 },
+    );
+  }, 120_000);
 });

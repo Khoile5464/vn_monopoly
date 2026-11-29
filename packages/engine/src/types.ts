@@ -92,7 +92,22 @@ export type CardEffect =
   | { readonly type: 'collect_from_each_player'; readonly amount: number }
   | { readonly type: 'repairs'; readonly perHouse: number; readonly perHotel: number }
   | { readonly type: 'go_to_jail' }
-  | { readonly type: 'jail_free' };
+  | { readonly type: 'jail_free' }
+  // ---- E9-8 đợt 1 ----
+  /** Người tài sản ròng thấp nhất (còn sống) nhận tiền từ ngân hàng. */
+  | { readonly type: 'grant_poorest'; readonly amount: number }
+  /** Người tài sản ròng cao nhất nộp `rate` × tiền mặt, chia đều cho những người còn lại. */
+  | { readonly type: 'tax_richest'; readonly rate: number }
+  /** Ô đất trống rẻ nhất trên bàn được đem ra đấu giá úp ngay. */
+  | { readonly type: 'auction_cheapest' }
+  /** Đi tới ô đất trống gần nhất phía trước, được mua giảm `discount`. */
+  | { readonly type: 'advance_to_nearest_unowned'; readonly discount: number }
+  /** Mọi người nộp `rate` × tiền mặt cho ngân hàng. */
+  | { readonly type: 'pay_percent_all'; readonly rate: number }
+  /** Mọi người nhận tiền từ ngân hàng. */
+  | { readonly type: 'collect_all'; readonly amount: number }
+  /** Gieo 2 xúc xắc: ra đôi thì nhận `amount`. */
+  | { readonly type: 'lottery'; readonly amount: number };
 
 export type DeckName = 'chance' | 'community';
 
@@ -190,6 +205,7 @@ export type Resume =
       readonly type: 'land';
       readonly rentMultiplier?: number;
       readonly utilityDiceMultiplier?: number;
+      readonly buyDiscount?: number;
     };
 
 export interface Charge {
@@ -240,7 +256,8 @@ export interface GameState {
   tiles: TileState[];
   decks: Record<DeckName, DeckState>;
   turn: TurnState;
-  pendingBuy: { tileIndex: number } | null;
+  /** Ô trống đang chờ quyết định mua, kèm giá mua (giá gốc, hoặc giá giảm từ thẻ E9-8). */
+  pendingBuy: { tileIndex: number; price: number } | null;
   pendingBuyout: { tileIndex: number; price: number } | null;
   auction: Auction | null;
   debt: Debt | null;
@@ -313,7 +330,7 @@ export type EventBody =
       payload: {
         playerId: PlayerId;
         dice: [number, number];
-        purpose: 'move' | 'jail' | 'utility_card';
+        purpose: 'move' | 'jail' | 'utility_card' | 'lottery';
       };
     }
   | { type: 'MOVED'; payload: { playerId: PlayerId; from: number; to: number; passedGo: boolean } }

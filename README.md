@@ -1,4 +1,6 @@
-# Cờ Tỷ Phú Địa Tô
+# Tư Bản (tên tạm)
+
+> Tên tạm để làm khung (2026-11-29). Trước đây gọi là "Cờ Tỷ Phú Địa Tô"; tên chính thức chốt sau, nên tránh chữ "Cờ tỷ phú" / "Monopoly" vì rủi ro thương hiệu.
 
 Game cờ tỷ phú bản web: luật Monopoly + mua lại bắt buộc kiểu Cờ tỷ phú Việt Nam, đấu giá úp, bán tháo khi vỡ nợ.
 

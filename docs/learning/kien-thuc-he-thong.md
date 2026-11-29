@@ -94,3 +94,12 @@ Máy bạn ──git push──► GitHub (repo) ──tự động──► Git
   - Hai nơi cùng dùng **một con số 760 px** (`useNarrow.ts` và `styles.css`). Lệch nhau là ra lỗi kiểu "CSS nghĩ là điện thoại, React nghĩ là máy tính".
 - **Kiểm chứng:** trình duyệt giả lập màn hình 375×812, và test E2E đo `scrollWidth`: trang **không được tràn ngang**. Tràn ngang là lỗi phổ biến nhất trên điện thoại, và mắt thường hay bỏ sót.
 - **Bài học:** responsive không chỉ là "co nhỏ lại". Trên màn hình nhỏ cần **ưu tiên lại**: thứ người chơi cần bấm ngay (nút hành động) lên trước, thứ tham khảo (nhật ký ván) thu gọn lại.
+
+## 13. Thêm nội dung mới mà không làm hỏng số liệu cũ: đánh phiên bản cho dữ liệu
+
+- **Chuyện gì:** thêm 7 thẻ mới. Cách nhanh nhất là sửa thẳng `cards.json`. Nhưng mọi báo cáo cân bằng cũ (v0.1, v0.2, v0.3) đều chạy với bộ thẻ cũ. Sửa file đó thì chạy lại sẽ ra số khác, và không còn so sánh được.
+- **Cách làm:** tạo file mới `cards.v0_2.json` và bộ luật mới v0.4 trỏ tới nó (`cards_file`). Các bộ luật cũ vẫn trỏ về `cards.json` như trước. Engine đọc bộ thẻ theo cấu hình luật, không viết cứng.
+- **Bài học:**
+  - Dữ liệu ảnh hưởng tới kết quả (luật, thẻ, cấu hình) nên **có phiên bản, thêm bản mới chứ không sửa đè bản cũ**. Giống như mỗi bản build của app có số phiên bản riêng.
+  - Nhờ vậy, ván lưu và báo lỗi cũ (seed + nước đi) vẫn **phát lại đúng**, và luôn đặt được hai phiên bản cạnh nhau để so sánh trước/sau.
+- **Kiểm chứng:** mỗi thẻ mới có test riêng. Thêm vào đó, 200 ván ngẫu nhiên với bộ thẻ mới kiểm **bảo toàn tiền**: tổng tiền người chơi chỉ thay đổi đúng bằng tiền ra vào ngân hàng. Kiểu test "bất biến" này bắt được những lỗi mà test từng trường hợp hay bỏ sót, ví dụ chia tiền bị lệch vài đồng.

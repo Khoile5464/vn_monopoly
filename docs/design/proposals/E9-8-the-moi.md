@@ -1,6 +1,6 @@
 # Đề xuất E9-8: thẻ Cơ hội / Khí vận mới
 
-> Trạng thái: **chờ Game designer duyệt**. Soạn 2026-11-29.
+> Trạng thái: **đợt 1 đã duyệt và đã làm** (2026-11-29, luật v0.4 nháp, `cards.v0_2.json`). Đợt 2 chờ góp ý người chơi. Chữ trên thẻ sẽ viết lại theo giọng riêng của game sau.
 > Quy trình sau khi duyệt: viết luật vào engine → chạy mô phỏng nhanh (không làm tệ 6 chỉ số) → đưa lên bản thử nghiệm → đọc góp ý.
 
 ## Vì sao làm

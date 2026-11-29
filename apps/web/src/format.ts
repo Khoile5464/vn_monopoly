@@ -59,7 +59,7 @@ export function describeEvent(s: GameState, e: GameEvent): string | null {
     case 'GAME_STARTED':
       return `Bắt đầu ván (luật ${e.payload.rulesVersion}). Thứ tự đi: ${e.payload.order.map(n).join(' → ')}`;
     case 'DICE_ROLLED':
-      return `${n(e.payload.playerId)} gieo ${e.payload.dice[0]} + ${e.payload.dice[1]}${e.payload.dice[0] === e.payload.dice[1] ? ' (đôi)' : ''}`;
+      return `${n(e.payload.playerId)} ${e.payload.purpose === 'lottery' ? 'dò vé số:' : 'gieo'} ${e.payload.dice[0]} + ${e.payload.dice[1]}${e.payload.dice[0] === e.payload.dice[1] ? ' (đôi)' : ''}`;
     case 'MOVED':
       return null;
     case 'PASSED_GO':

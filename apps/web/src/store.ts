@@ -4,7 +4,7 @@ import { PLAYTEST_BOT, basicBot } from '@diato/bots';
 import type { Bot } from '@diato/bots';
 import { createGame, parseBoard, parseCards, parseRules, step } from '@diato/engine';
 import type { Action, GameEvent, GameState, PlayerId } from '@diato/engine';
-import { defaultBoard, defaultCards, rulesPresets } from '@diato/rules-data';
+import { cardsDataFor, defaultBoard, rulesPresets } from '@diato/rules-data';
 import { create } from 'zustand';
 import { describeEvent } from './format';
 import { clearSession, loadSession, saveSession } from './session';
@@ -26,6 +26,10 @@ export interface LogEntry {
 
 export const RULE_OPTIONS = [
   {
+    key: 'v0.4',
+    label: 'v0.4 (nháp) — v0.3 + 7 thẻ Cơ hội / Khí vận mới (đuổi kịp, đấu giá khẩn, vé số…)',
+  },
+  {
     key: 'v0.3',
     label: 'v0.3 (nháp) — v0.2 + mua lại 3×, đủ bộ màu thuê ×2 (cả ô có nhà), thuế thu nhập 50%',
   },
@@ -35,7 +39,6 @@ export const RULE_OPTIONS = [
 ] as const;
 
 const board = parseBoard(defaultBoard);
-const cards = parseCards(defaultCards);
 
 interface Store {
   game: GameState | null;
@@ -105,7 +108,7 @@ let logId = 0;
 
 export const useGame = create<Store>((set, get) => ({
   game: null,
-  rulesKey: 'v0.3',
+  rulesKey: 'v0.4',
   log: [],
   stats: {},
   bots: {},
@@ -128,6 +131,7 @@ export const useGame = create<Store>((set, get) => ({
       name: s.name || `Người ${i + 1}`,
       isBot: s.isBot,
     }));
+    const cards = parseCards(cardsDataFor(config));
     const { state, events } = createGame(config, board, cards, setup, seed);
     const bots: Record<PlayerId, Bot> = {};
     for (const p of setup)

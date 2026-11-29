@@ -101,8 +101,7 @@ export function basicBot(params: Partial<BasicParams> = {}, name = 'basic', seed
           return act('ROLL');
         }
         case 'AWAIT_BUY_DECISION': {
-          const idx = view.pendingBuy!.tileIndex;
-          const price = basePrice(view.board.tiles[idx]!);
+          const { tileIndex: idx, price } = view.pendingBuy!;
           const strategic = helpsMe(view, me, idx) || blocksOpponent(view, me, idx);
           if (has('BUY') && (strategic || !P.declineToAuction)) {
             if (cash - price >= P.reserve || (strategic && cash >= price)) return act('BUY');

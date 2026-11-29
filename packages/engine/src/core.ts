@@ -10,6 +10,7 @@ import {
   distressFloor,
   houseRefund,
   isOwnable,
+  netWorth,
   taxTileDue,
   landTaxDue,
   ownedTiles,
@@ -204,8 +205,7 @@ export function legalActions(s: GameState, playerId: PlayerId): LegalAction[] {
       break;
     case 'AWAIT_BUY_DECISION': {
       if (!isActive || !s.pendingBuy) break;
-      const price = basePrice(s.board.tiles[s.pendingBuy.tileIndex]!);
-      if (p.cash >= price) out.push({ type: 'BUY', playerId });
+      if (p.cash >= s.pendingBuy.price) out.push({ type: 'BUY', playerId });
       out.push({ type: 'DECLINE', playerId });
       break;
     }
@@ -337,8 +337,7 @@ function dispatch(ctx: Ctx, a: Action): void {
     }
     case 'BUY': {
       const p = active(s);
-      const idx = s.pendingBuy!.tileIndex;
-      const price = basePrice(s.board.tiles[idx]!);
+      const { tileIndex: idx, price } = s.pendingBuy!;
       p.cash -= price;
       const t = s.tiles[idx]!;
       t.ownerId = p.id;
@@ -508,6 +507,8 @@ function moveTo(ctx: Ctx, p: Player, to: number): void {
 interface LandOpts {
   rentMultiplier?: number;
   utilityDiceMultiplier?: number;
+  /** E9-8: dừng ở ô trống thì được mua giảm giá theo tỉ lệ này. */
+  buyDiscount?: number;
 }
 
 function land(ctx: Ctx, opts: LandOpts = {}): void {
@@ -526,7 +527,10 @@ function land(ctx: Ctx, opts: LandOpts = {}): void {
   if (isOwnable(def)) {
     const t = s.tiles[idx]!;
     if (t.ownerId === null) {
-      s.pendingBuy = { tileIndex: idx };
+      const base = basePrice(def);
+      const price =
+        opts.buyDiscount !== undefined ? Math.floor(base * (1 - opts.buyDiscount) + 1e-9) : base;
+      s.pendingBuy = { tileIndex: idx, price };
       s.phase = 'AWAIT_BUY_DECISION';
       return;
     }
@@ -660,7 +664,81 @@ function drawCard(ctx: Ctx, deckName: DeckName): void {
     case 'go_to_jail':
       sendToJail(ctx, p, 'card');
       return enterBuild(ctx);
+    // ---- E9-8 đợt 1 ----
+    case 'grant_poorest': {
+      const poorest = rankByWorth(s)[0];
+      if (poorest) bankPays(ctx, poorest, e.amount);
+      return enterBuild(ctx);
+    }
+    case 'tax_richest': {
+      const ranked = rankByWorth(s);
+      const richest = ranked[ranked.length - 1];
+      const others = ranked.slice(0, -1);
+      if (!richest || others.length === 0) return enterBuild(ctx);
+      // Chia đều phần nguyên; lẻ ra thì người giàu giữ lại. Tính trên tiền mặt nên luôn trả được.
+      const each = Math.floor((richest.cash * e.rate) / others.length + 1e-9);
+      const queue = others.map((o) => ({
+        payerId: richest.id,
+        creditorId: o.id,
+        amount: each,
+        reason: 'card_player' as const,
+      }));
+      return resumeWith(ctx, { type: 'charges', queue, then: AFTER_LANDING });
+    }
+    case 'auction_cheapest': {
+      let best = -1;
+      s.board.tiles.forEach((def, i) => {
+        if (!isOwnable(def) || s.tiles[i]!.ownerId !== null) return;
+        if (best < 0 || basePrice(def) < basePrice(s.board.tiles[best]!)) best = i;
+      });
+      if (best < 0) return enterBuild(ctx);
+      return startAuction(ctx, 'unowned', best, aliveIds(s), auctionMinBid(s, best), null);
+    }
+    case 'advance_to_nearest_unowned': {
+      for (let d = 1; d < BOARD_SIZE; d++) {
+        const i = (p.position + d) % BOARD_SIZE;
+        if (isOwnable(s.board.tiles[i]!) && s.tiles[i]!.ownerId === null) {
+          moveTo(ctx, p, i);
+          return land(ctx, { buyDiscount: e.discount });
+        }
+      }
+      return enterBuild(ctx); // không còn ô trống: đứng yên
+    }
+    case 'pay_percent_all': {
+      const queue = s.players
+        .filter((o) => o.alive)
+        .map((o) => ({
+          payerId: o.id,
+          creditorId: null,
+          amount: Math.floor(o.cash * e.rate + 1e-9),
+          reason: 'card' as const,
+        }));
+      return resumeWith(ctx, { type: 'charges', queue, then: AFTER_LANDING });
+    }
+    case 'collect_all':
+      for (const o of s.players) if (o.alive) bankPays(ctx, o, e.amount);
+      return enterBuild(ctx);
+    case 'lottery': {
+      const dice = rollDice(s);
+      emit(ctx, { type: 'DICE_ROLLED', payload: { playerId: p.id, dice, purpose: 'lottery' } });
+      if (dice[0] === dice[1]) bankPays(ctx, p, e.amount);
+      return enterBuild(ctx);
+    }
   }
+}
+
+/** Người còn sống, xếp tài sản ròng tăng dần; bằng nhau thì ai đi trước đứng trước. */
+function rankByWorth(s: GameState): Player[] {
+  return s.players
+    .filter((p) => p.alive)
+    .map((p, i) => ({ p, w: netWorth(s, p.id), i }))
+    .sort((a, b) => a.w - b.w || a.i - b.i)
+    .map((x) => x.p);
+}
+
+function bankPays(ctx: Ctx, p: Player, amount: number): void {
+  receive(p, amount);
+  emit(ctx, { type: 'COLLECTED', payload: { playerId: p.id, amount, source: 'card' } });
 }
 
 // ---------- Thanh toán, nợ (R-12), phá sản (R-13) ----------
@@ -788,6 +866,7 @@ function resumeWith(ctx: Ctx, r: Resume): void {
       if (r.rentMultiplier !== undefined) opts.rentMultiplier = r.rentMultiplier;
       if (r.utilityDiceMultiplier !== undefined)
         opts.utilityDiceMultiplier = r.utilityDiceMultiplier;
+      if (r.buyDiscount !== undefined) opts.buyDiscount = r.buyDiscount;
       return land(ctx, opts);
     }
   }

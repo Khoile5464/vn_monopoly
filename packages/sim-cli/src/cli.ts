@@ -12,10 +12,10 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import { basicBot, playGame, strategyGrid } from '@diato/bots';
 import type { BasicParams, Bot } from '@diato/bots';
 import { Rng, parseBoard, parseCards, parseRules } from '@diato/engine';
-import type { RulesConfig } from '@diato/engine';
+import type { CardsDef, RulesConfig } from '@diato/engine';
 import { aggregate, checkGate1, createCollector, targetsFor, wilson } from '@diato/metrics';
 import type { BalanceMetrics, GameSummary, GateCheck } from '@diato/metrics';
-import { defaultBoard, defaultCards, rulesPresets } from '@diato/rules-data';
+import { cardsDataFor, defaultBoard, rulesPresets } from '@diato/rules-data';
 
 // ---------------------------------------------------------------------------------
 // Worker
@@ -37,7 +37,13 @@ interface JobResult {
 }
 
 const board = parseBoard(defaultBoard);
-const cards = parseCards(defaultCards);
+const cardsCache = new Map<string, CardsDef>();
+/** Bộ thẻ theo `cards_file` của bộ luật (mỗi file đọc một lần). */
+function cardsFor(rules: RulesConfig): CardsDef {
+  let c = cardsCache.get(rules.cards_file);
+  if (!c) cardsCache.set(rules.cards_file, (c = parseCards(cardsDataFor(rules))));
+  return c;
+}
 
 function runJob(job: Job): JobResult {
   const summaries: GameSummary[] = [];
@@ -48,7 +54,7 @@ function runJob(job: Job): JobResult {
     playGame({
       config: job.rules,
       board,
-      cards,
+      cards: cardsFor(job.rules),
       seed: `${job.seed}:${i}`,
       bots,
       onEvent: (e) => c.onEvent(e),

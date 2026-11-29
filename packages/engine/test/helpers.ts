@@ -1,19 +1,26 @@
-import { defaultBoard, defaultCards, defaultRules } from '@diato/rules-data';
+import { cardsFiles, defaultBoard, defaultCards, defaultRules } from '@diato/rules-data';
 import { createGame, parseBoard, parseCards, parseRules, step } from '../src';
-import type { Action, GameEvent, GameState, PlayerId, RulesConfig } from '../src';
+import type { Action, CardsDef, GameEvent, GameState, PlayerId, RulesConfig } from '../src';
 
 export const board = parseBoard(defaultBoard);
 export const cards = parseCards(defaultCards);
 export const rules = parseRules(defaultRules);
+/** Bộ thẻ E9-8 đợt 1 (luật v0.4). */
+export const cardsV2 = parseCards(cardsFiles['cards.v0_2.json']);
 
-export function newGame(n = 4, overrides: Partial<RulesConfig> = {}, seed = 'test'): GameState {
+export function newGame(
+  n = 4,
+  overrides: Partial<RulesConfig> = {},
+  seed = 'test',
+  cardSet: CardsDef = cards,
+): GameState {
   const config = { ...rules, ...overrides } as RulesConfig;
   const seats = Array.from({ length: n }, (_, i) => ({
     id: `p${i + 1}`,
     name: `P${i + 1}`,
     isBot: true,
   }));
-  return createGame(config, board, cards, seats, seed).state;
+  return createGame(config, board, cardSet, seats, seed).state;
 }
 
 /** id của người ngồi ghế `seat` (thứ tự đi). */

@@ -134,6 +134,13 @@ const EFFECTS = new Set([
   'repairs',
   'go_to_jail',
   'jail_free',
+  'grant_poorest',
+  'tax_richest',
+  'auction_cheapest',
+  'advance_to_nearest_unowned',
+  'pay_percent_all',
+  'collect_all',
+  'lottery',
 ]);
 
 export function parseCards(input: unknown): CardsDef {
