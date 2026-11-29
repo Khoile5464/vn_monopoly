@@ -1,14 +1,15 @@
 // Bảng hành động: chỉ hiện các action engine cho phép (legalActions).
-import { basePrice, legalActions, netWorth, viewFor } from '@diato/engine';
+import { basePrice, legalActions, viewFor } from '@diato/engine';
 import type { GameState, LegalAction, PlayerId } from '@diato/engine';
 import { nextActor } from '@diato/bots';
 import { useState } from 'react';
 import { PHASE_LABEL, money, playerColor, playerName, tileName } from '../format';
 import { useGame } from '../store';
+import { Results } from './Results';
 
 export function ActionPanel({ game }: { game: GameState }) {
   const { act, bots, handoff, confirmHandoff, anim } = useGame();
-  if (game.phase === 'GAME_OVER') return <GameOver game={game} />;
+  if (game.phase === 'GAME_OVER') return <Results game={game} />;
 
   const actor = nextActor(game);
   const isBot = Boolean(bots[actor]);
@@ -262,29 +263,6 @@ function BidForm({
           </button>
         )}
       </div>
-    </div>
-  );
-}
-
-function GameOver({ game }: { game: GameState }) {
-  const reset = useGame((s) => s.reset);
-  const ranked = game.players
-    .map((p) => ({ p, w: netWorth(game, p.id) }))
-    .sort((a, b) => Number(b.p.alive) - Number(a.p.alive) || b.w - a.w);
-  return (
-    <div className="card actions">
-      <h2>🏆 {playerName(game, game.winner)} thắng!</h2>
-      <ol>
-        {ranked.map(({ p, w }) => (
-          <li key={p.id}>
-            <span style={{ color: playerColor(game, p.id) }}>{p.name}</span> —{' '}
-            {p.alive ? `tài sản ròng ${money(w)}` : 'phá sản'}
-          </li>
-        ))}
-      </ol>
-      <button className="primary" onClick={reset}>
-        Ván mới
-      </button>
     </div>
   );
 }

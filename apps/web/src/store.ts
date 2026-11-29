@@ -8,6 +8,8 @@ import { defaultBoard, defaultCards, rulesPresets } from '@diato/rules-data';
 import { create } from 'zustand';
 import { describeEvent } from './format';
 import { clearSession, loadSession, saveSession } from './session';
+import { addEvents } from './stats';
+import type { Stats } from './stats';
 import type { Session } from './session';
 
 export interface SeatConfig {
@@ -39,6 +41,8 @@ interface Store {
   game: GameState | null;
   rulesKey: string;
   log: LogEntry[];
+  /** Thống kê từng người (E4-2). */
+  stats: Stats;
   bots: Record<PlayerId, Bot>;
   /** Kết quả lần lật giá gần nhất, để hiện bảng giá kín vừa mở. */
   lastReveal: Extract<GameEvent, { type: 'AUCTION_REVEALED' }> | null;
@@ -103,6 +107,7 @@ export const useGame = create<Store>((set, get) => ({
   game: null,
   rulesKey: 'v0.3',
   log: [],
+  stats: {},
   bots: {},
   lastReveal: null,
   handoff: null,
@@ -132,6 +137,7 @@ export const useGame = create<Store>((set, get) => ({
       rulesKey,
       bots,
       log: toLog(state, events),
+      stats: addEvents({}, events),
       lastReveal: null,
       handoff: null,
       selectedTile: null,
@@ -164,6 +170,7 @@ export const useGame = create<Store>((set, get) => ({
     set({
       game: r.state,
       log: [...get().log, ...toLog(r.state, r.events)].slice(-400),
+      stats: addEvents(get().stats, r.events),
       lastReveal: reveal ?? get().lastReveal,
       handoff: action.type === 'SUBMIT_BID' ? null : get().handoff,
       error: null,
@@ -204,6 +211,7 @@ export const useGame = create<Store>((set, get) => ({
       session: null,
       game: null,
       log: [],
+      stats: {},
       lastReveal: null,
       handoff: null,
       selectedTile: null,
@@ -219,13 +227,15 @@ export const useGame = create<Store>((set, get) => ({
       get().start(saved.seats, saved.rulesKey, saved.seed, saved.maxRounds);
       let game = get().game!;
       let log = get().log;
+      let stats = get().stats;
       for (const a of saved.actions) {
         const r = step(game, a);
         if (!r.ok) throw new Error(`${a.type}: ${r.error.code}`);
         game = r.state;
         log = [...log, ...toLog(game, r.events)];
+        stats = addEvents(stats, r.events);
       }
-      set({ game, log: log.slice(-400), session: saved, paused: true });
+      set({ game, log: log.slice(-400), stats, session: saved, paused: true });
       saveSession(saved);
       return true;
     } catch {

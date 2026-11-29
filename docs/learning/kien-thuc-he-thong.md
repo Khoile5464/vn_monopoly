@@ -84,3 +84,13 @@ Máy bạn ──git push──► GitHub (repo) ──tự động──► Git
 
 - Gọi API công khai của GitHub mà không đăng nhập thì bị giới hạn khoảng 60 lần/giờ cho mỗi địa chỉ IP, và IP có thể dùng chung với người khác. Dự án đã bị chặn ngay khi theo dõi CI.
 - **Bài học:** dịch vụ bên ngoài luôn có giới hạn. Công cụ tự động phải xử lý được trường hợp bị từ chối, và nên dùng xác thực nếu cần gọi nhiều.
+
+## 12. Giao diện điện thoại (responsive): một giao diện, nhiều cỡ màn hình
+
+- **Chuyện gì:** bàn cờ 11×11 ô làm cho máy tính. Trên điện thoại rộng 375 px, mỗi ô chỉ còn khoảng 30 px, và bảng hành động nằm giữa bàn cờ thì quá chật để bấm.
+- **Cách làm:**
+  - **Media query** trong CSS (`@media (max-width: 760px)`): màn hình hẹp thì đổi cỡ ô theo bề ngang (`100vw`), ẩn giá tiền, chữ nhỏ lại, nút cao ít nhất 40 px cho dễ bấm bằng ngón tay.
+  - Phần **bố cục thay đổi hẳn** thì CSS không làm được, nên React đọc cùng điều kiện đó (`matchMedia`) để đưa bảng hành động ra dưới bàn cờ. Giữa bàn cờ chỉ còn tóm tắt lượt.
+  - Hai nơi cùng dùng **một con số 760 px** (`useNarrow.ts` và `styles.css`). Lệch nhau là ra lỗi kiểu "CSS nghĩ là điện thoại, React nghĩ là máy tính".
+- **Kiểm chứng:** trình duyệt giả lập màn hình 375×812, và test E2E đo `scrollWidth`: trang **không được tràn ngang**. Tràn ngang là lỗi phổ biến nhất trên điện thoại, và mắt thường hay bỏ sót.
+- **Bài học:** responsive không chỉ là "co nhỏ lại". Trên màn hình nhỏ cần **ưu tiên lại**: thứ người chơi cần bấm ngay (nút hành động) lên trước, thứ tham khảo (nhật ký ván) thu gọn lại.

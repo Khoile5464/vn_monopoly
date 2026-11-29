@@ -496,3 +496,146 @@ select {
 .link.left {
   align-self: flex-start;
 }
+
+/* ---------- Kết quả cuối ván (E4-2) ---------- */
+.results h2 {
+  margin: 4px 0;
+}
+.ranking {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ranking li {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f7f6f2;
+}
+.ranking li:first-child {
+  background: #fff6d6;
+}
+.ranking li.dead {
+  opacity: 0.6;
+}
+.rhead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rank {
+  width: 1.6em;
+  text-align: center;
+}
+
+/* ---------- Điện thoại (E7-5). Khớp NARROW_QUERY trong useNarrow.ts ---------- */
+.summary {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+.dice-big {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  :root {
+    /* 11 ô + 10 khe 2px + viền 4px + lề 12px vừa đúng bề ngang màn hình. */
+    --tile-size: calc((100vw - 40px) / 11);
+  }
+  .layout,
+  .layout.narrow {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px;
+    gap: 8px;
+  }
+  .viewport {
+    align-self: center;
+  }
+  .tile {
+    font-size: 0.42rem;
+    padding: 1px;
+  }
+  .tname {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+  .tile .icon,
+  .tile .price {
+    display: none;
+  }
+  .band {
+    height: 5px;
+    margin: -1px -1px 1px;
+  }
+  .owned {
+    font-size: 0.4rem;
+  }
+  .token {
+    width: 10px;
+    height: 10px;
+    line-height: 10px;
+    font-size: 0.4rem;
+  }
+  .center {
+    padding: 4px;
+  }
+  .banner {
+    /* Nằm trên hàng ô dưới cùng, không che ô. */
+    bottom: calc(var(--tile-size) + 8px);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    max-width: 94%;
+  }
+  .panel .card {
+    padding: 10px;
+  }
+  button {
+    min-height: 40px;
+  }
+  button.link,
+  .chip {
+    min-height: 0;
+  }
+  .btns button {
+    flex: 1 1 auto;
+  }
+  .bid input {
+    width: 100%;
+    min-height: 40px;
+  }
+  .controls label {
+    font-size: 0.85rem;
+  }
+  .log-wrap summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .log-wrap .log {
+    border: none;
+    padding: 6px 0 0;
+    max-height: 260px;
+  }
+  .setup {
+    margin: 8px;
+    padding: 16px;
+  }
+  .modal-backdrop {
+    padding: 0;
+    align-items: stretch;
+  }
+  .modal {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}

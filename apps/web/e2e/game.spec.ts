@@ -78,3 +78,25 @@ test('mở luật chơi và góp ý', async ({ page }) => {
   await page.getByRole('button', { name: /Góp ý/ }).click();
   await expect(page.getByRole('dialog')).toContainText('Sao chép góp ý');
 });
+
+test('E7-5 + E4-2: chơi trên điện thoại 375 px, không tràn ngang, có bảng kết quả', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await newGame(page, { humans: 1, seed: 'e2e-mobile', rounds: 4 });
+  // Bảng hành động nằm ngoài bàn cờ, bấm được bằng tay.
+  await expect(page.getByRole('button', { name: 'Gieo xúc xắc' })).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  // Cho bot chơi thay ghế người để ván chạy tới cuối.
+  await page.getByLabel('Tốc độ bot').selectOption('0');
+  while (!(await page.getByRole('heading', { name: /thắng!/ }).isVisible())) {
+    const legal = page.locator('.panel .actions button:not([disabled])').first();
+    if (await legal.isVisible().catch(() => false)) await legal.click();
+    else await page.waitForTimeout(100);
+  }
+  await expect(page.getByText(/Thu tiền thuê/).first()).toBeVisible();
+  await expect(page.getByText('Tài sản ròng = tiền mặt')).toBeVisible();
+});

@@ -7,11 +7,13 @@ import { Feedback, RulesHelp } from './components/Modals';
 import { Setup } from './components/Setup';
 import { Log, Players } from './components/Sidebar';
 import { TileDetail } from './components/TileDetail';
-import { money, playerName } from './format';
+import { money, playerColor, playerName } from './format';
 import { useGame } from './store';
+import { useNarrow } from './useNarrow';
 
 export function App() {
   const { game, bots, botDelay, paused, act, selectedTile, lastReveal, error, anim } = useGame();
+  const narrow = useNarrow();
 
   // Bot tự chơi khi đến lượt của nó.
   useEffect(() => {
@@ -46,41 +48,76 @@ export function App() {
   // Bàn cờ luôn hiện theo góc nhìn khán giả: giá đấu úp của mọi người bị che.
   const view = viewFor(game, 'spectator');
 
+  const panel = (
+    <div className="center-inner">
+      {selectedTile !== null ? (
+        <TileDetail view={view} index={selectedTile} />
+      ) : (
+        <ActionPanel game={game} />
+      )}
+      {lastReveal && selectedTile === null && (
+        <div className="card reveal">
+          <strong>Lật giá gần nhất — {view.board.tiles[lastReveal.payload.tileIndex]!.name}</strong>
+          <div>
+            {Object.entries(lastReveal.payload.bids).map(([id, b]) => (
+              <span key={id} className="chip static">
+                {playerName(view, id)}: {b ? money(b) : 'bỏ qua'}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+      {error && <div className="card warn">{error}</div>}
+    </div>
+  );
+
+  // Điện thoại: bàn cờ chiếm cả bề ngang, giữa bàn chỉ hiện tóm tắt lượt;
+  // bảng hành động nằm ngay dưới bàn cờ để bấm bằng ngón cái.
+  if (narrow)
+    return (
+      <div className="layout narrow">
+        <Board view={view} center={<TurnSummary />} />
+        <div className="panel">{panel}</div>
+        {modals}
+        <Controls />
+        <Players view={view} />
+        <details className="card log-wrap">
+          <summary>Nhật ký ván</summary>
+          <Log />
+        </details>
+      </div>
+    );
+
   return (
     <div className="layout">
-      <Board
-        view={view}
-        center={
-          <div className="center-inner">
-            {selectedTile !== null ? (
-              <TileDetail view={view} index={selectedTile} />
-            ) : (
-              <ActionPanel game={game} />
-            )}
-            {lastReveal && selectedTile === null && (
-              <div className="card reveal">
-                <strong>
-                  Lật giá gần nhất — {view.board.tiles[lastReveal.payload.tileIndex]!.name}
-                </strong>
-                <div>
-                  {Object.entries(lastReveal.payload.bids).map(([id, b]) => (
-                    <span key={id} className="chip static">
-                      {playerName(view, id)}: {b ? money(b) : 'bỏ qua'}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-            {error && <div className="card warn">{error}</div>}
-          </div>
-        }
-      />
+      <Board view={view} center={panel} />
       {modals}
       <aside className="side">
         <Controls />
         <Players view={view} />
         <Log />
       </aside>
+    </div>
+  );
+}
+
+/** Tóm tắt giữa bàn cờ trên điện thoại: vòng, người đang đi, xúc xắc. */
+function TurnSummary() {
+  const game = useGame((s) => s.game)!;
+  const active = game.players[game.activeSeat]!;
+  const dice = game.turn.lastDice;
+  return (
+    <div className="summary">
+      <div className="muted">Vòng {game.round}</div>
+      <div>
+        <span className="dot" style={{ background: playerColor(game, active.id) }} />{' '}
+        <strong>{active.name}</strong>
+      </div>
+      {dice && (
+        <div className="dice-big">
+          🎲 {dice[0]} + {dice[1]}
+        </div>
+      )}
     </div>
   );
 }
