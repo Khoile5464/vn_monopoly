@@ -5,6 +5,7 @@ Game cờ tỷ phú bản web: luật Monopoly + mua lại bắt buộc kiểu C
 - Luật và kế hoạch: [`docs/design/game-design.md`](docs/design/game-design.md)
 - Vai trò, quy trình, tech stack: [`.agents/`](.agents/README.md) (đọc trước khi làm việc)
 - Báo cáo cân bằng: [`docs/balance/`](docs/balance/)
+- Sổ tay kiến thức (luồng hệ thống, deploy, lỗi đã gặp): [`docs/learning/kien-thuc-he-thong.md`](docs/learning/kien-thuc-he-thong.md)
 
 ## Yêu cầu
 
